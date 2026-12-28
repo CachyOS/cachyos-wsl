@@ -22,7 +22,7 @@ fakechroot -- fakeroot -- chroot "$BUILDDIR" pacman -Qqk
 fakechroot -- fakeroot -- chroot "$BUILDDIR" pacman -Syyu --disable-sandbox-filesystem --noconfirm podman grep
 fakechroot -- fakeroot -- chroot "$BUILDDIR" podman -v
 fakechroot -- fakeroot -- chroot "$BUILDDIR" id -u http
-fakechroot -- fakeroot -- chroot "$BUILDDIR" locale | grep -q UTF-8
+grep -q UTF-8 < <(fakechroot -- fakeroot -- chroot "$BUILDDIR" locale)
 fakechroot -- fakeroot -- chroot "$BUILDDIR" grep -q "^ID=cachyos$" /etc/os-release
 fakechroot -- fakeroot -- chroot "$BUILDDIR" grep -qx /usr/bin/fish /etc/shells
 fakechroot -- fakeroot -- chroot "$BUILDDIR" sh -c '! grep -Eq "^\[cachyos-(v3|v4|znver4)\]$" /etc/pacman.conf'
